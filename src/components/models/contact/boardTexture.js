@@ -1,13 +1,14 @@
 import { makeCanvas, toTexture } from "../hero_models/studio/surfaceTextures";
+import { isPhone } from "../hero_models/studio/device";
 
 // "How I build": six small system diagrams with packets flowing along the arrows, in the
 // style of an animated architecture infographic. Laid out in 2100 x 900 units (21:9),
-// drawn at 80%. update(t) redraws at most `fps` times a second. Animations run at 60% speed
-// so the board stays calm in the background.
+// drawn at 80% (40% on phones, which draw at 1x pixel density). update(t) redraws at most
+// `fps` times a second. Animations run at 60% speed so the board stays calm in the background.
 const PACE = 0.6;
 const W = 2100;
 const H = 900;
-const SCALE = 0.8;
+const SCALE = isPhone ? 0.4 : 0.8;
 const SANS = '"Mona Sans", "Segoe UI", Arial, sans-serif';
 const MONO = '"JetBrains Mono", Consolas, monospace';
 

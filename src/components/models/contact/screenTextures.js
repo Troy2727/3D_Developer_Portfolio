@@ -1,8 +1,12 @@
 import { activityBar, codeLine, createScreen, text, THEME, treeRow } from "../hero_models/studio/screenTextures";
 import { makeCanvas, seeded, toTexture } from "../hero_models/studio/surfaceTextures";
+import { isPhone } from "../hero_models/studio/device";
 
 // Animated 21:9 screens. Screen 1 types out the component that runs the game on screen 2.
 // update(t) takes the clock time in seconds and redraws at most `fps` times a second.
+// Phones draw at 1x pixel density, so even a zoomed-in screen spans only a few hundred
+// pixels there: half the texture resolution looks the same and uploads a quarter as much.
+const RES = isPhone ? 0.5 : 1;
 const MONO = '"JetBrains Mono", Consolas, "Courier New", monospace';
 const SANS = '"Mona Sans", "Segoe UI", Arial, sans-serif';
 
@@ -150,7 +154,7 @@ const editorTimeline = {
 
 // still: visitors who prefer reduced motion see the finished frame
 export const createCodeScreen = (fps, still = false) => {
-  const screen = createScreen(editorTimeline, fps, EW, EH);
+  const screen = createScreen(editorTimeline, fps, EW, EH, (2 / 3) * RES);
   return { texture: screen.texture, update: (t) => screen.update(still ? FINISHED : t) };
 };
 
@@ -176,7 +180,7 @@ const newWave = (level) => {
 const enemyPos = (wave, e, t) => [GW / 2 + (e.c - (COLS - 1) / 2) * 92 + Math.sin(t * 0.9) * 150, wave.y + 90 + e.r * 62];
 
 export const createGameScreen = (fps, still = false) => {
-  const [canvas, g] = makeCanvas(GW, GH);
+  const [canvas, g] = makeCanvas(GW * RES, GH * RES);
   const texture = toTexture(canvas);
   const rand = seeded(42);
   const stars = Array.from({ length: 90 }, () => ({ x: rand() * GW, y: rand() * GH, s: 0.3 + rand() * 1.2 }));
@@ -230,6 +234,7 @@ export const createGameScreen = (fps, still = false) => {
   };
 
   const draw = () => {
+    g.setTransform(RES, 0, 0, RES, 0, 0);
     const sky = g.createLinearGradient(0, 0, 0, GH);
     sky.addColorStop(0, "#07021a");
     sky.addColorStop(1, "#1e0b45");

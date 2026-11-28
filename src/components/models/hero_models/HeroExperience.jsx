@@ -3,6 +3,7 @@ import { useMediaQuery } from "react-responsive";
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { OrbitControls } from "@react-three/drei";
 
+import { FrameRateDamping, WatchOnScreen } from "../canvasHelpers";
 import CameraFocus from "./CameraFocus";
 import HeroPoster from "./HeroPoster";
 import Studio from "./studio/Studio";
@@ -41,18 +42,6 @@ const FirstFrames = ({ onReady }) => {
   return null;
 };
 
-// OrbitControls eases out by a fixed share per frame, so on a phone drawing 20 fps the room
-// lagged behind the finger and kept sliding for seconds. Scaling the share by frame time
-// gives the same glide at any frame rate (`damping` is the share per 1/60 s). Runs before
-// drei's controls.update(), which uses priority -1.
-const FrameRateDamping = ({ damping }) => {
-  const controls = useThree((state) => state.controls);
-  useFrame((_, delta) => {
-    if (controls) controls.dampingFactor = 1 - Math.pow(1 - damping, Math.min(delta, 0.1) * 60);
-  }, -2);
-  return null;
-};
-
 // The canvas lets vertical swipes scroll the page (touch-action: pan-y in index.css), so a
 // pinch whose first finger drifted up or down was taken over by the page scroll. Two or more
 // fingers on the room always mean pinch-to-zoom.
@@ -82,6 +71,8 @@ const HeroExperience = () => {
   const [focus, setFocus] = useState(null);
   const leave = () => setFocus(null);
   const [drawn, setDrawn] = useState(false);
+  // Stops drawing while scrolled away, so the Contact scene further down gets the whole GPU
+  const [onScreen, setOnScreen] = useState(true);
 
   useEffect(() => {
     if (!focus) return;
@@ -103,7 +94,9 @@ const HeroExperience = () => {
       dpr={isMobile ? 1 : [1, 1.5]} // Lower resolution on mobile, capped at 1.5x elsewhere
       performance={{ min: 0.5 }} // Allow performance scaling
       onPointerMissed={leave}
+      frameloop={onScreen ? "always" : "never"}
     >
+      <WatchOnScreen onChange={setOnScreen} />
       <FilmShift isWide={isWide} />
       {!drawn && <FirstFrames onReady={() => setDrawn(true)} />}
       <CameraFocus focus={focus} isWide={isWide} />

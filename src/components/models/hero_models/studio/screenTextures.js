@@ -120,10 +120,10 @@ const starburst = (g, cx, cy, r) => {
 const SCALE = 2 / 3;
 const clampInt = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.floor(v)));
 
-// w x h: the layout size; the Contact setup's 21:9 screens pass their own
-export const createScreen = (timeline, fps, w = W, h = H) => {
+// w x h: the layout size; the Contact setup's 21:9 screens pass their own (and a scale)
+export const createScreen = (timeline, fps, w = W, h = H, scale = SCALE) => {
   const { frame, render } = timeline;
-  const [canvas, g] = makeCanvas(w * SCALE, h * SCALE);
+  const [canvas, g] = makeCanvas(w * scale, h * scale);
   const texture = toTexture(canvas);
   let lastKey = "";
   let lastDraw = -Infinity;
@@ -134,7 +134,7 @@ export const createScreen = (timeline, fps, w = W, h = H) => {
     if (key === lastKey) return;
     lastKey = key;
     lastDraw = t;
-    g.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+    g.setTransform(scale, 0, 0, scale, 0, 0);
     render(g, state);
     texture.needsUpdate = true;
   };

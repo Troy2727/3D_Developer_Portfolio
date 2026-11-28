@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Canvas, useThree } from "@react-three/fiber";
+import { Canvas } from "@react-three/fiber";
 import { useMediaQuery } from "react-responsive";
 import { Environment, Lightformer, OrbitControls } from "@react-three/drei";
 
+import { FrameRateDamping, WatchOnScreen } from "../canvasHelpers";
 import CameraFocus from "../hero_models/CameraFocus";
 import Chair from "../hero_models/studio/Chair";
 import DeskSetup, { SCREEN_FIT, SCREENS } from "./DeskSetup";
@@ -19,19 +20,6 @@ const CHAIR_BOUNDS = { x: [-1.3, 1.3], z: [0.75, 1.5] }; // in front of the desk
 // Same look as the hero room's buttons over the 3D, with a visible ring for keyboard focus
 const PILL =
   "rounded-full border border-white/20 backdrop-blur transition-colors hover:bg-black/80 outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black";
-
-// Reports whether the canvas is in view, so the Canvas can stop drawing while it's scrolled
-// away (the screens, board and RGB all animate every frame). It drives the Canvas's
-// frameloop prop: setting the store directly gets undone on the Canvas's next render.
-const WatchOnScreen = ({ onChange }) => {
-  const element = useThree((state) => state.gl.domElement);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => onChange(entry.isIntersecting));
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [element, onChange]);
-  return null;
-};
 
 const ContactExperience = () => {
   const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
@@ -86,6 +74,8 @@ const ContactExperience = () => {
 
       <WatchOnScreen onChange={setOnScreen} />
       <CameraFocus focus={focus} isWide={false} screens={ALL_SCREENS} fit={SCREEN_FIT} />
+      {/* Same glide as the hero room at any frame rate; touch stops soon after the finger lifts */}
+      <FrameRateDamping damping={isTouch ? 0.1 : 0.05} />
       {/* Configure OrbitControls with passive event listeners */}
       <OrbitControls
         target={TARGET}
@@ -99,8 +89,7 @@ const ContactExperience = () => {
         minPolarAngle={0} // Allow full vertical rotation (up)
         maxPolarAngle={Math.PI} // Allow full vertical rotation (down)
         makeDefault
-        enableDamping={true} // Enable damping for smoother controls
-        dampingFactor={0.05} // Lower damping for more fluid movement
+        enableDamping={true} // dampingFactor is set each frame by FrameRateDamping
         touchAction="none"
         onStart={() => setExplored(true)}
       />
