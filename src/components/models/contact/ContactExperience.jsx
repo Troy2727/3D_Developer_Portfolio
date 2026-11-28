@@ -3,7 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { useMediaQuery } from "react-responsive";
 import { Environment, Lightformer, OrbitControls } from "@react-three/drei";
 
-import { FrameRateDamping, SmoothPinch, WatchOnScreen } from "../canvasHelpers";
+import { FrameRateDamping, WatchOnScreen } from "../canvasHelpers";
 import CameraFocus from "../hero_models/CameraFocus";
 import Chair from "../hero_models/studio/Chair";
 import DeskSetup, { SCREEN_FIT, SCREENS } from "./DeskSetup";
@@ -76,7 +76,6 @@ const ContactExperience = () => {
       <CameraFocus focus={focus} isWide={false} screens={ALL_SCREENS} fit={SCREEN_FIT} />
       {/* Same glide as the hero room at any frame rate; touch stops soon after the finger lifts */}
       <FrameRateDamping damping={isTouch ? 0.1 : 0.05} />
-      {isTouch && <SmoothPinch />}
       {/* Configure OrbitControls with passive event listeners */}
       <OrbitControls
         target={TARGET}
@@ -85,7 +84,7 @@ const ContactExperience = () => {
         enableRotate={true} // Enable rotation on all devices including mobile
         maxDistance={30} // Increased max distance for more zoom out
         minDistance={3} // Decreased minimum distance for closer zoom
-        zoomSpeed={isTouch ? 0 : 1.0} // touch: SmoothPinch does the pinch-zoom, eased
+        zoomSpeed={1.0} // Faster zoom speed
         rotateSpeed={1.0} // Faster rotation speed
         minPolarAngle={0} // Allow full vertical rotation (up)
         maxPolarAngle={Math.PI} // Allow full vertical rotation (down)
