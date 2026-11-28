@@ -3,7 +3,7 @@ import { useMediaQuery } from "react-responsive";
 import { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { OrbitControls } from "@react-three/drei";
 
-import { FrameRateDamping, WatchOnScreen } from "../canvasHelpers";
+import { FrameRateDamping, PinchGuard, WatchOnScreen } from "../canvasHelpers";
 import CameraFocus from "./CameraFocus";
 import HeroPoster from "./HeroPoster";
 import Studio from "./studio/Studio";
@@ -39,23 +39,6 @@ const FirstFrames = ({ onReady }) => {
     frames.current += 1;
     if (frames.current === 3) onReady();
   });
-  return null;
-};
-
-// The canvas lets vertical swipes scroll the page (touch-action: pan-y in index.css), so a
-// pinch whose first finger drifted up or down was taken over by the page scroll. Two or more
-// fingers on the room always mean pinch-to-zoom.
-const PinchGuard = () => {
-  const element = useThree((state) => state.gl.domElement);
-  useEffect(() => {
-    const keep = (e) => e.touches.length > 1 && e.preventDefault();
-    element.addEventListener("touchstart", keep, { passive: false });
-    element.addEventListener("touchmove", keep, { passive: false });
-    return () => {
-      element.removeEventListener("touchstart", keep);
-      element.removeEventListener("touchmove", keep);
-    };
-  }, [element]);
   return null;
 };
 

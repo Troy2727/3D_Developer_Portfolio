@@ -123,10 +123,13 @@ section {
 
   /* On touch screens the 3D fills half the viewport, so vertical swipes must scroll the
      page. OrbitControls sets an inline touch-action: none; pan-y hands vertical swipes
-     back to the browser, while horizontal swipes still orbit and drag the chair. */
+     back to the browser, while horizontal swipes still orbit and drag the chair.
+     The Contact desk works the same way. */
   @media (pointer: coarse) {
     .hero-canvas,
-    .hero-canvas * {
+    .hero-canvas *,
+    .contact-canvas,
+    .contact-canvas * {
       touch-action: pan-y !important;
     }
   }

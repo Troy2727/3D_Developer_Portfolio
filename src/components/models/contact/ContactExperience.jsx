@@ -3,7 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { useMediaQuery } from "react-responsive";
 import { Environment, Lightformer, OrbitControls } from "@react-three/drei";
 
-import { FrameRateDamping, WatchOnScreen } from "../canvasHelpers";
+import { FrameRateDamping, PinchGuard, WatchOnScreen } from "../canvasHelpers";
 import CameraFocus from "../hero_models/CameraFocus";
 import Chair from "../hero_models/studio/Chair";
 import DeskSetup, { SCREEN_FIT, SCREENS } from "./DeskSetup";
@@ -50,6 +50,7 @@ const ContactExperience = () => {
   return (
     <>
     <Canvas
+      className="contact-canvas" // touch screens: vertical swipes scroll the page, like the hero (index.css)
       shadows
       camera={{ position: start, fov: isMobile ? 50 : 45 }}
       gl={{ powerPreference: 'high-performance', antialias: false }} // Disable antialiasing on mobile for better performance
@@ -83,6 +84,7 @@ const ContactExperience = () => {
       <CameraFocus focus={focus} isWide={false} screens={ALL_SCREENS} fit={SCREEN_FIT} />
       {/* Same glide as the hero room at any frame rate; touch stops soon after the finger lifts */}
       <FrameRateDamping damping={isTouch ? 0.1 : 0.05} />
+      {isTouch && <PinchGuard />}
       {/* Configure OrbitControls with passive event listeners */}
       <OrbitControls
         target={TARGET}

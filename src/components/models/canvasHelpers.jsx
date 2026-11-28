@@ -25,3 +25,20 @@ export const FrameRateDamping = ({ damping }) => {
   }, -2);
   return null;
 };
+
+// The canvas lets vertical swipes scroll the page (touch-action: pan-y in index.css), so a
+// pinch whose first finger drifted up or down was taken over by the page scroll. Two or more
+// fingers on the room always mean pinch-to-zoom.
+export const PinchGuard = () => {
+  const element = useThree((state) => state.gl.domElement);
+  useEffect(() => {
+    const keep = (e) => e.touches.length > 1 && e.preventDefault();
+    element.addEventListener("touchstart", keep, { passive: false });
+    element.addEventListener("touchmove", keep, { passive: false });
+    return () => {
+      element.removeEventListener("touchstart", keep);
+      element.removeEventListener("touchmove", keep);
+    };
+  }, [element]);
+  return null;
+};
