@@ -20,12 +20,12 @@ export const BOARD_SCREEN = { center: new THREE.Vector3(0, BOARD.y, WALL.face + 
 const slatTexture = () => {
   const [canvas, g] = makeCanvas(512, 16);
   for (let i = 0; i < 8; i++) {
-    g.fillStyle = "#0b0e16";
+    g.fillStyle = "#0b0b0c";
     g.fillRect(i * 64, 0, 64, 16);
     const slat = g.createLinearGradient(i * 64, 0, i * 64 + 50, 0);
-    slat.addColorStop(0, "#1a1f2d");
-    slat.addColorStop(0.5, "#232a3b");
-    slat.addColorStop(1, "#1a1f2d");
+    slat.addColorStop(0, "#1d1d1f");
+    slat.addColorStop(0.5, "#2a2a2c");
+    slat.addColorStop(1, "#1d1d1f");
     g.fillStyle = slat;
     g.fillRect(i * 64 + 4, 0, 50, 16);
   }
@@ -88,7 +88,7 @@ const WallBoard = ({ onSelect, focused = false }) => {
         }}
       >
         <RoundedBox args={[BOARD.w + 0.06, BOARD.h + 0.06, 0.03]} radius={0.012} position-z={0.015} castShadow>
-          <meshStandardMaterial color="#0b0d12" roughness={0.4} metalness={0.4} />
+          <meshStandardMaterial color="#0d0d0f" roughness={0.4} metalness={0.4} />
         </RoundedBox>
         {/* Unlit so it glows like a real panel */}
         <mesh position-z={0.0305}>

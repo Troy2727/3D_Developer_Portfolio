@@ -51,7 +51,7 @@ const ContactExperience = () => {
       onPointerMissed={leave}
       frameloop={onScreen ? "always" : "never"}
     >
-      <ambientLight intensity={0.35} color="#cfd8ff" />
+      <ambientLight intensity={0.35} />
       <directionalLight
         position={[3, 5, 4]}
         intensity={2.2}
@@ -63,13 +63,13 @@ const ContactExperience = () => {
         shadow-camera-bottom={-3}
         shadow-bias={-0.0005}
       />
-      {/* Blue rim light from behind the monitors, and the screens' glow on the desk */}
-      <directionalLight position={[-3, 3, -4]} intensity={1.6} color="#3b82f6" />
-      <pointLight position={[0, 1.1, 0.35]} intensity={1.2} distance={2.5} decay={2} color="#9ec5ff" />
+      {/* Faint blue rim light from behind the monitors, and the screens' glow on the desk */}
+      <directionalLight position={[-3, 3, -4]} intensity={0.6} color="#3b82f6" />
+      <pointLight position={[0, 1.1, 0.35]} intensity={1.2} distance={2.5} decay={2} />
       {/* Soft reflections for the leather and the monitor plastic */}
       <Environment resolution={128} frames={1} environmentIntensity={0.5}>
         <Lightformer form="rect" intensity={2} position={[0, 4, 0]} rotation-x={Math.PI / 2} scale={[6, 6, 1]} />
-        <Lightformer form="rect" intensity={1.5} color="#93c5fd" position={[-4, 2, 2]} rotation-y={Math.PI / 2} scale={[4, 2, 1]} />
+        <Lightformer form="rect" intensity={1.5} position={[-4, 2, 2]} rotation-y={Math.PI / 2} scale={[4, 2, 1]} />
       </Environment>
 
       <WatchOnScreen onChange={setOnScreen} />
@@ -96,7 +96,7 @@ const ContactExperience = () => {
 
       <mesh position-y={-0.02} receiveShadow>
         <cylinderGeometry args={[2.2, 2.2, 0.04, 96]} />
-        <meshStandardMaterial color="#151a26" roughness={0.85} />
+        <meshStandardMaterial color="#252527" roughness={0.85} />
       </mesh>
 
       <DeskSetup onSelect={toggleFocus} />
