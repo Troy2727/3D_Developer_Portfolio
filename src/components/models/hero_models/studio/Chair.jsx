@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -18,6 +18,7 @@ const Chair = ({ position, visible = true, face = FACE, bounds = BOUNDS, childre
   const grab = useRef(null);
   const hit = useMemo(() => new THREE.Vector3(), []);
   const get = useThree((state) => state.get);
+  const element = useThree((state) => state.gl.domElement);
 
   const place = (x, z) => {
     x = clamp(x, bounds.x);
@@ -32,10 +33,25 @@ const Chair = ({ position, visible = true, face = FACE, bounds = BOUNDS, childre
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Only turning is paused while dragging: the controls still track the finger, so a second
+  // finger landing anywhere makes it a pinch-zoom (and the chair lets go) instead of the
+  // whole gesture being stuck on the chair
   const setControls = (enabled) => {
     const { controls } = get();
-    if (controls) controls.enabled = enabled;
+    if (controls) controls.enableRotate = enabled;
   };
+
+  useEffect(() => {
+    const letGo = (e) => {
+      if (!grab.current || e.pointerId === grab.current.pointerId) return;
+      grab.current = null;
+      setControls(true);
+      document.body.style.cursor = "";
+    };
+    element.addEventListener("pointerdown", letGo);
+    return () => element.removeEventListener("pointerdown", letGo);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [element]);
 
   return (
     <group
@@ -43,9 +59,9 @@ const Chair = ({ position, visible = true, face = FACE, bounds = BOUNDS, childre
       visible={visible}
       onPointerDown={(e) => {
         e.stopPropagation();
-        if (!e.ray.intersectPlane(FLOOR, hit)) return;
+        if (grab.current || !e.ray.intersectPlane(FLOOR, hit)) return; // a second finger: letGo handles it
         e.target.setPointerCapture(e.pointerId);
-        grab.current = { dx: chair.current.position.x - hit.x, dz: chair.current.position.z - hit.z };
+        grab.current = { pointerId: e.pointerId, dx: chair.current.position.x - hit.x, dz: chair.current.position.z - hit.z };
         setControls(false);
         document.body.style.cursor = "grabbing";
       }}
