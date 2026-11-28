@@ -64,7 +64,7 @@ const ContactExperience = () => {
         shadow-bias={-0.0005}
       />
       {/* Faint blue rim light from behind the monitors, and the screens' glow on the desk */}
-      <directionalLight position={[-3, 3, -4]} intensity={0.6} color="#3b82f6" />
+      <directionalLight position={[-3, 3, -4]} intensity={1.0} color="#3b82f6" />
       <pointLight position={[0, 1.1, 0.35]} intensity={1.2} distance={2.5} decay={2} />
       {/* Soft reflections for the leather and the monitor plastic */}
       <Environment resolution={128} frames={1} environmentIntensity={0.5}>
@@ -96,7 +96,7 @@ const ContactExperience = () => {
 
       <mesh position-y={-0.02} receiveShadow>
         <cylinderGeometry args={[2.2, 2.2, 0.04, 96]} />
-        <meshStandardMaterial color="#252527" roughness={0.85} />
+        <meshStandardMaterial color="#2a2a2c" roughness={0.85} />
       </mesh>
 
       <DeskSetup onSelect={toggleFocus} />
