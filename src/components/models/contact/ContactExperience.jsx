@@ -13,9 +13,6 @@ import WallBoard, { BOARD_SCREEN } from "./WallBoard";
 // Code-built setup in real-world meters (floor at y = 0) on a round dark stage,
 // with the "How I build" board on the wall behind it
 const TARGET = [0, 1.0, 0];
-// Zoom stays on the computer setup: in until the whole 2.3 m desk just fills the view, out
-// until the desk, stage and board all fit with a little room around them
-const ZOOM = { min: 3.3, max: 6.5 };
 const ALL_SCREENS = { ...SCREENS, 3: BOARD_SCREEN };
 const CHAIR_FACE = { x: -0.12, z: 0.17 }; // the keyboard
 const CHAIR_BOUNDS = { x: [-1.3, 1.3], z: [0.75, 1.5] }; // in front of the desk, on the stage
@@ -35,10 +32,6 @@ const ContactExperience = () => {
   // The how-to hint goes away once the visitor has dragged or zoomed
   const [explored, setExplored] = useState(false);
   const [onScreen, setOnScreen] = useState(true);
-  const start = isMobile ? [1.8, 1.9, 4.6] : [1.6, 1.9, 4.0];
-  // The view keeps the starting height angle, so it stays level: swipes turn it left and
-  // right around the desk, never up and down
-  const tilt = Math.acos((start[1] - TARGET[1]) / Math.hypot(start[0] - TARGET[0], start[1] - TARGET[1], start[2] - TARGET[2]));
 
   useEffect(() => {
     if (!focus) return;
@@ -52,7 +45,7 @@ const ContactExperience = () => {
     <Canvas
       className="contact-canvas" // touch screens: vertical swipes scroll the page, like the hero (index.css)
       shadows
-      camera={{ position: start, fov: isMobile ? 50 : 45 }}
+      camera={{ position: isMobile ? [1.8, 1.9, 4.6] : [1.6, 1.9, 4.0], fov: isMobile ? 50 : 45 }}
       gl={{ powerPreference: 'high-performance', antialias: false }} // Disable antialiasing on mobile for better performance
       dpr={isMobile ? 1 : [1, 1.5]} // Lower resolution on mobile, capped at 1.5x elsewhere
       performance={{ min: 0.5 }} // Allow performance scaling
@@ -88,15 +81,15 @@ const ContactExperience = () => {
       {/* Configure OrbitControls with passive event listeners */}
       <OrbitControls
         target={TARGET}
+        // Same settings as the hero room's controls (HeroExperience.jsx)
         enablePan={false}
-        enableZoom={true} // Enable zoom functionality
-        enableRotate={true} // Enable rotation on all devices including mobile
-        maxDistance={ZOOM.max}
-        minDistance={ZOOM.min}
-        zoomSpeed={1.0} // Faster zoom speed
-        rotateSpeed={1.0} // Faster rotation speed
-        minPolarAngle={tilt}
-        maxPolarAngle={tilt}
+        enableZoom={true}
+        minDistance={3.5}
+        maxDistance={9}
+        minPolarAngle={0.55}
+        maxPolarAngle={1.48}
+        rotateSpeed={0.9}
+        zoomSpeed={isTouch ? 1 : 0.8} // pinch follows the fingers 1:1; small screens leave little room to spread them
         makeDefault
         enableDamping={true} // dampingFactor is set each frame by FrameRateDamping
         touchAction="none"
