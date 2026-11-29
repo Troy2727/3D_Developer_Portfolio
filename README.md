@@ -81,6 +81,10 @@ I designed and built it myself. Both 3D scenes, the studio in the hero and the d
 
 <p align="center"><sub>Click the screenshot to see it full size.</sub></p>
 
+<a href="docs/contact-demo.gif" title="Click to see full size"><img src="docs/contact-demo.gif" width="100%" alt="The contact desk in motion: the chair is dragged aside, the camera turns around the desk and zooms in and out, then zooms onto screen 1 as the editor types out the game's code, onto screen 2 where the neon shooter plays itself, and onto the How I build board with packets flowing through its diagrams" /></a>
+
+<p align="center"><sub>Drag to look around, scroll to zoom, click a screen or the board to zoom in. Click the animation to see it full size.</sub></p>
+
 👉 **Mobile first**: only one 3D canvas is mounted per breakpoint, and the layout is checked at phone, tablet, and desktop widths.
 
 ## <img src="docs/icons/tech-stack.svg" width="28" height="28" align="top" alt="" /> <a name="tech-stack">Tech Stack</a>
