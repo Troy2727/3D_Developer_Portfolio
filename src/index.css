@@ -349,6 +349,9 @@ section {
 
   .timeline-wrapper {
     @apply absolute top-0 xl:left-[35.5vw] md:left-10 left-5 h-full flex justify-center;
+    /* The mask below overhangs the wrapper; clip it so the Education section never gets
+       its own vertical scroll (phones could swipe it up, leaving a blank gap) */
+    overflow-y: clip;
   }
 
   .timeline {
