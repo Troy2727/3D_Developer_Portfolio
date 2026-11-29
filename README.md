@@ -49,6 +49,8 @@ This is the source for [alexportfolio.net](https://www.alexportfolio.net/), my p
 
 The site is a single landing page built around an interactive 3D room you can rotate and zoom, followed by my projects, education, tech stack, and a working contact form.
 
+I designed and built it myself. Both 3D scenes, the studio in the hero and the desk in the contact section, are written entirely in code with React Three Fiber, with no 3D model files.
+
 ## <img src="docs/icons/selected-work.svg" width="28" height="28" align="top" alt="" /> <a name="selected-work">Selected Work</a>
 
 <a href="docs/screenshot-work.jpg" title="Click to see full size"><img src="docs/screenshot-work.jpg" alt="Project gallery: FanClash as the flagship, with Voxwell, Analytica, Live Docs, and NEXORA, each showing its name, a one-line description, and its tech stack" /></a>
@@ -73,7 +75,11 @@ The site is a single landing page built around an interactive 3D room you can ro
 
 👉 **Animated counters** for years of experience and completed projects.
 
-👉 **Working contact form** that sends messages through EmailJS, next to a 3D desk scene.
+👉 **Contact desk**: a second 3D scene built in code, with a live editor typing out a game that plays itself on the next screen, a "How I build" system-design board on the wall, and a gaming chair you can drag. Click a screen or the board to zoom in. Next to it, a working contact form sends messages through EmailJS.
+
+<a href="docs/contact-desk.png" title="Click to see full size"><img src="docs/contact-desk.png" alt="The contact section's 3D desk: a white standing desk with two curved ultrawide monitors, the left one showing a code editor and the right one a neon space shooter, an RGB keyboard, a PC tower with green fans, a white racing chair, and a 'How I build' board of six small system diagrams on a dark slatted wall, with buttons to view each screen and the board" /></a>
+
+<p align="center"><sub>Click the screenshot to see it full size.</sub></p>
 
 👉 **Mobile first**: only one 3D canvas is mounted per breakpoint, and the layout is checked at phone, tablet, and desktop widths.
 
@@ -101,13 +107,13 @@ src/
 ├── sections/       # Page sections in order: Hero, ShowcaseSection, FeatureCards,
 │                   # Experience, TechStack, Contact, Footer
 ├── components/     # NavBar, Button, TitleHeader, AnimatedCounter, GlowCard
-│   └── models/     # 3D scenes: hero studio (built in code), contact desk, tech logos
+│   └── models/     # 3D scenes: hero studio and contact desk (both built in code), tech logos
 ├── constants/      # Copy and data: nav links, counters, education, tech stack, socials
 ├── hooks/
 └── index.css       # Tailwind theme and section styles
 public/
 ├── images/         # Project cards, logos, icons
-└── models/         # Compressed .glb models for the contact desk and tech logos
+└── models/         # Compressed .glb models for the tech logos
 ```
 
 ## <img src="docs/icons/quick-start.svg" width="28" height="28" align="top" alt="" /> <a name="quick-start">Quick Start</a>
@@ -144,7 +150,3 @@ npm run preview   # serve the production build
 ## <img src="docs/icons/deployment.svg" width="28" height="28" align="top" alt="" /> <a name="deployment">Deployment</a>
 
 Every push to `main` runs the CI workflow (`npm ci`, lint, build) and deploys to production on Vercel at [alexportfolio.net](https://www.alexportfolio.net/). Set the three EmailJS variables in the Vercel project settings.
-
-## <img src="docs/icons/acknowledgements.svg" width="28" height="28" align="top" alt="" /> Acknowledgements
-
-The original 3D layout started from the JavaScript Mastery 3D portfolio tutorial. The content, projects, copy, and design changes are my own.
