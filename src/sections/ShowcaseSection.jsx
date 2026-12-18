@@ -226,15 +226,15 @@ const AppShowcase = () => {
             <div className="image-wrapper">
               <img
                 src="/images/livedocs-card.jpg"
-                alt="Live Docs Application - Collaborative Document Editor"
+                alt="Live Docs code session with passed and failed test results"
               />
             </div>
             <div className="text-content">
               <h2>
-                Live Docs - Real-Time Collaborative Document Editor
+                Live Docs - Real-Time Collaborative Docs and Code Sessions
               </h2>
               <p className="text-white-50 text-base md:text-lg leading-relaxed">
-                Live Docs is a real-time collaborative editor where several people write in the same document at once, with live cursors, comment threads, role-based sharing, and version history. Built on Lexical and Liveblocks with Clerk auth, it adds tables and images, and a Playwright end-to-end suite runs on every pull request.
+                Live Docs is a real-time collaborative editor where several people write in the same document at once, with live cursors, comment threads, role-based sharing, and version history. In live code sessions, the group writes code together, runs it, checks it against tests, and watches the replay. Built on Lexical and Liveblocks with Clerk auth, it adds tables and images, and a Playwright end-to-end suite runs on every pull request.
               </p>
               <div className="flex flex-wrap gap-2 mt-3">
                 <span className="bg-black-200 py-1 px-3 rounded-full text-xs flex items-center gap-1.5">
